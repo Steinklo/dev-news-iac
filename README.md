@@ -11,7 +11,7 @@ Terraform infrastructure-as-code for the DevNews serverless application on Azure
 └────────┬────────┘
          │ HTTPS/API calls
 ┌────────▼────────┐
-│  Function App   │ ──── Backend API (.NET 9 isolated)
+│  Function App   │ ──── Backend API (.NET 10 isolated)
 │ (Flex Consump.) │
 └───┬─────────┬───┘
     │         │
@@ -81,7 +81,7 @@ terraform plan -var-file="environments/prod.tfvars"
 | `location` | Azure region | Required |
 | `project_name` | Resource naming prefix | `devnews` |
 | `cosmos_enable_serverless` | Serverless Cosmos DB | `true` |
-| `function_dotnet_version` | .NET version | `8.0` (overridden to `9.0` in both envs) |
+| `function_dotnet_version` | .NET version | `8.0` (overridden to `10.0` in both envs) |
 | `static_web_app_sku` | Free or Standard | `Free` |
 | `enable_application_insights` | Enable monitoring | `true` |
 
@@ -93,10 +93,17 @@ terraform plan -var-file="environments/prod.tfvars"
 - **Purge protection**: Enabled on Key Vault in production
 - **Cosmos DB role assignment**: Built-in Data Contributor role via managed identity
 
+## Cosmos DB Containers
+
+| Container | Partition Key | Purpose |
+|-----------|--------------|---------|
+| `news-items` | `/Key` | Curated news articles |
+| `short-videos` | `/Key` | Generated video metadata |
+| `text-posts` | `/Key` | Social media posts |
+
 ## Manual Configuration (Not Managed by Terraform)
 
-- **Key Vault Secrets**: `AnthropicApiKey`, `CosmosDbEndpoint`, `CosmosDbKey`
-- **Function App Settings**: Configured in Azure Portal
+- **Key Vault Secrets**: API keys and OAuth tokens (see backend README for full list)
 - **Static Web App Repository**: Linked via Azure Portal or GitHub Actions
 
 ## Common Commands
