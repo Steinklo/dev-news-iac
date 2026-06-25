@@ -386,7 +386,7 @@
               { "name": "TimeRange", "value": "P1D", "isOptional": true },
               { "name": "DashboardId", "isOptional": true },
               { "name": "DraftRequestParameters", "isOptional": true },
-              { "name": "Query", "value": "exceptions\n| where timestamp > ago(24h)\n| summarize Count = count(), Last = max(timestamp) by type, problemId, operation_Name\n| order by Count desc", "isOptional": true },
+              { "name": "Query", "value": "exceptions\n| where timestamp > ago(24h)\n| summarize Count = count(), Last = max(timestamp), Message = any(outerMessage) by type, operation_Name\n| order by Count desc", "isOptional": true },
               { "name": "ControlType", "value": "AnalyticsGrid", "isOptional": true },
               { "name": "SpecificChart", "isOptional": true },
               { "name": "PartTitle", "value": "Exceptions by type & operation (24h)", "isOptional": true },
@@ -416,6 +416,81 @@
               { "name": "SpecificChart", "isOptional": true },
               { "name": "PartTitle", "value": "Durable pipeline health — runs & failures (7d)", "isOptional": true },
               { "name": "PartSubTitle", "value": "${environment} · crawl / social / video orchestrators & activities", "isOptional": true },
+              { "name": "Dimensions", "isOptional": true },
+              { "name": "LegendOptions", "isOptional": true },
+              { "name": "IsQueryContainTimeRange", "value": false, "isOptional": true }
+            ],
+            "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+            "settings": {}
+          }
+        },
+        "14": {
+          "position": { "x": 0, "y": 36, "colSpan": 12, "rowSpan": 4 },
+          "metadata": {
+            "inputs": [
+              { "name": "resourceTypeMode", "isOptional": true },
+              { "name": "ComponentId", "isOptional": true },
+              { "name": "Scope", "value": { "resourceIds": [ "${app_insights_id}" ] }, "isOptional": true },
+              { "name": "PartId", "value": "a1b2c3d4-0014-4a14-9a14-000000000014", "isOptional": true },
+              { "name": "Version", "value": "2.0", "isOptional": true },
+              { "name": "TimeRange", "value": "P1D", "isOptional": true },
+              { "name": "DashboardId", "isOptional": true },
+              { "name": "DraftRequestParameters", "isOptional": true },
+              { "name": "Query", "value": "traces\n| where timestamp > ago(24h)\n| summarize ['Curated'] = countif(message startswith 'Activity: Curating article'), ['Curation failures'] = countif(message startswith 'Curation failed for'), ['Persisted'] = countif(message startswith 'Activity: Persisting news item'), ['Persist failures'] = countif(message startswith 'Persist failed for'), ['Bluesky posts'] = countif(message startswith 'Published text post to Bluesky'), ['LinkedIn posts'] = countif(message startswith 'Published text post to LinkedIn'), ['YouTube videos'] = countif(message startswith 'Published YouTube Short')", "isOptional": true },
+              { "name": "ControlType", "value": "AnalyticsGrid", "isOptional": true },
+              { "name": "SpecificChart", "isOptional": true },
+              { "name": "PartTitle", "value": "Pipeline output — items produced (24h)", "isOptional": true },
+              { "name": "PartSubTitle", "value": "${environment} · zero across the row = pipeline produced nothing", "isOptional": true },
+              { "name": "Dimensions", "isOptional": true },
+              { "name": "LegendOptions", "isOptional": true },
+              { "name": "IsQueryContainTimeRange", "value": false, "isOptional": true }
+            ],
+            "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+            "settings": {}
+          }
+        },
+        "15": {
+          "position": { "x": 0, "y": 40, "colSpan": 12, "rowSpan": 4 },
+          "metadata": {
+            "inputs": [
+              { "name": "resourceTypeMode", "isOptional": true },
+              { "name": "ComponentId", "isOptional": true },
+              { "name": "Scope", "value": { "resourceIds": [ "${app_insights_id}" ] }, "isOptional": true },
+              { "name": "PartId", "value": "a1b2c3d4-0015-4a15-9a15-000000000015", "isOptional": true },
+              { "name": "Version", "value": "2.0", "isOptional": true },
+              { "name": "TimeRange", "value": "P30D", "isOptional": true },
+              { "name": "DashboardId", "isOptional": true },
+              { "name": "DraftRequestParameters", "isOptional": true },
+              { "name": "Query", "value": "traces\n| where timestamp > ago(30d)\n| summarize LastArticle = maxif(timestamp, message startswith 'Activity: Persisting news item'), LastBluesky = maxif(timestamp, message startswith 'Published text post to Bluesky'), LastLinkedIn = maxif(timestamp, message startswith 'Published text post to LinkedIn'), LastVideo = maxif(timestamp, message startswith 'Video render completed')\n| extend ['Hours since last article'] = datetime_diff('hour', now(), LastArticle), ['Hours since last Bluesky post'] = datetime_diff('hour', now(), LastBluesky)\n| project ['Hours since last article'], ['Hours since last Bluesky post'], LastArticle, LastBluesky, LastLinkedIn, LastVideo", "isOptional": true },
+              { "name": "ControlType", "value": "AnalyticsGrid", "isOptional": true },
+              { "name": "SpecificChart", "isOptional": true },
+              { "name": "PartTitle", "value": "Pipeline freshness — time since last output (30d lookback)", "isOptional": true },
+              { "name": "PartSubTitle", "value": "${environment} · rising 'hours since' = silent stall", "isOptional": true },
+              { "name": "Dimensions", "isOptional": true },
+              { "name": "LegendOptions", "isOptional": true },
+              { "name": "IsQueryContainTimeRange", "value": false, "isOptional": true }
+            ],
+            "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+            "settings": {}
+          }
+        },
+        "16": {
+          "position": { "x": 0, "y": 44, "colSpan": 12, "rowSpan": 5 },
+          "metadata": {
+            "inputs": [
+              { "name": "resourceTypeMode", "isOptional": true },
+              { "name": "ComponentId", "isOptional": true },
+              { "name": "Scope", "value": { "resourceIds": [ "${app_insights_id}" ] }, "isOptional": true },
+              { "name": "PartId", "value": "a1b2c3d4-0016-4a16-9a16-000000000016", "isOptional": true },
+              { "name": "Version", "value": "2.0", "isOptional": true },
+              { "name": "TimeRange", "value": "P1D", "isOptional": true },
+              { "name": "DashboardId", "isOptional": true },
+              { "name": "DraftRequestParameters", "isOptional": true },
+              { "name": "Query", "value": "dependencies\n| where timestamp > ago(24h) and success == false\n| summarize Failures = count(), Last = max(timestamp), Result = any(resultCode) by target, name, type\n| order by Failures desc", "isOptional": true },
+              { "name": "ControlType", "value": "AnalyticsGrid", "isOptional": true },
+              { "name": "SpecificChart", "isOptional": true },
+              { "name": "PartTitle", "value": "Failed external dependencies (24h)", "isOptional": true },
+              { "name": "PartSubTitle", "value": "${environment} · outbound calls to Anthropic / Creatomate / YouTube / LinkedIn / Bluesky / Cosmos", "isOptional": true },
               { "name": "Dimensions", "isOptional": true },
               { "name": "LegendOptions", "isOptional": true },
               { "name": "IsQueryContainTimeRange", "value": false, "isOptional": true }
